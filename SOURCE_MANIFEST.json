@@ -75,8 +75,8 @@
     },
     {
       "path": "Vovan_Marketing_OS_RU_PHONE.txt",
-      "sha256": "1758b14e2065fbc9b3ae5ca6b450ae2a9a987b08a1ffbe664c07d3990707b3ad",
-      "bytes": 476714
+      "sha256": "fb224467602e8e5aea21fae66b6601472ad73d32108779006213a8ca57ce0a00",
+      "bytes": 480505
     },
     {
       "path": "Vovan_OS_START_RU.txt",
@@ -795,8 +795,8 @@
     },
     {
       "path": "references/modules/ru-webapp-testing.md",
-      "sha256": "def7709c8c5335800f44228f17b3e20d466db18af959a373354530ec538b52b5",
-      "bytes": 9127
+      "sha256": "06185207e83800e0249322a1406409eb3518d406764576d16df49fabf1af34c8",
+      "bytes": 12918
     },
     {
       "path": "references/modules/ru-youtube-growth.md",
