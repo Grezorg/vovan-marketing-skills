@@ -120,8 +120,22 @@ def requested_artifact(tail):
  hits=[(m.start(),d) for d,pattern in ARTIFACTS if (m:=re.search(pattern,tail))]
  return min(hits,key=lambda hit:hit[0])[1] if hits else None
 
+def routing_context(q):
+ # Указание методики относится к способу работы. Прямая команда
+ # «проверь нашу систему» остаётся самостоятельным поручением.
+ method=r'(?:наш(?:ей|у)\s+систем(?:е|ы|у)|(?:vovan|вован|ваган)\s+(?:marketing\s+|chatgpt\s+)?(?:os|ос))'
+ q=re.sub(r'\b(?:по|с помощью|используя)\s+'+method+r'\b',' ',q)
+ # В описании сайта «монтаж» может быть услугой или частью названия.
+ # Для работы с записью сохраняем явный запрос на монтаж.
+ if re.search(r'\b(?:сайт|лендинг|веб-страниц)\w*',q):
+  media=r'\b(?:видео|аудио|ролик|клип|запис[ьи]|кадр|озвуч|таймкод|смонтир|монтир|mp[34])\w*'
+  if not re.search(media,q):
+   q=re.sub(r'\bмонтаж(?:а|у|е|ом|ный|ные|ных)?\b',' ',q)
+ return ' '.join(q.split()) or q
+
 def route(query):
  q,excluded=intent_text(query)
+ q=routing_context(q)
  scores=[(keyword_score(q,words),d) for d,words in ROUTES]
  domains=[d for s,d in sorted(scores,key=lambda x:-x[0]) if s]
  primary=None;reason='Ключевые слова; подтвердить по смыслу.'

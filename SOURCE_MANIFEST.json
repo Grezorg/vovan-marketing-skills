@@ -1,5 +1,5 @@
 {
-  "version": "4.4.0",
+  "version": "4.4.1",
   "date": "2026-12-12",
   "language": "ru",
   "files": [
@@ -50,17 +50,17 @@
     },
     {
       "path": "README.md",
-      "sha256": "d5f130283cefaffebeba9d548139a2886cbe25ea038f353f85f46dceb784e95a",
+      "sha256": "1004307fa84181dc43457c39c144d88cb9914693d1480c23fb0dee27937f675f",
       "bytes": 4957
     },
     {
       "path": "RELEASES.md",
-      "sha256": "3adf348c085bf1c69fb3f5403fcd616dcc920eeeccc94210f9389455fb74d4e7",
-      "bytes": 3142
+      "sha256": "98654418b1dbcc742fa4f2e4d2dde9cefa2382445140d3b689443e60bc796571",
+      "bytes": 3615
     },
     {
       "path": "SKILL.md",
-      "sha256": "8b60ce237416dcab630727d60987e597bcb24bbd8af795bf3166fdf907f036ee",
+      "sha256": "d1c4e75444ef6ad927a195893a6489f30b99c4e42fa3b80493c483b0eb9d7a36",
       "bytes": 14158
     },
     {
@@ -70,17 +70,17 @@
     },
     {
       "path": "START_HERE.txt",
-      "sha256": "94508b45df7aeb6df56e282a3bf645ea07ad613966da45a2fa2fbe482c78d926",
+      "sha256": "09efe2906f2f67e4197577a601c7a0e13918e0c0166bf3ba3162edb88da8925f",
       "bytes": 589
     },
     {
       "path": "Vovan_Marketing_OS_RU_PHONE.txt",
-      "sha256": "0067443dc782f9a5e8fb60ff397c43acffc2d73226183551e1d91870dcb4008c",
+      "sha256": "d5eac91e55e49eb3d1636d0591620c43c2075f3c6deb552113772450d16d1470",
       "bytes": 493824
     },
     {
       "path": "Vovan_OS_START_RU.txt",
-      "sha256": "700c884ccf243e4110dd46a34062462b1b042af1251ec8a9e2cf5ad107248612",
+      "sha256": "2d5bfd420f06cc6030928273d6d09793451495a6b6bcc9ee00448e8d0678e315",
       "bytes": 6040
     },
     {
@@ -850,13 +850,13 @@
     },
     {
       "path": "references/system.json",
-      "sha256": "8c584bb74a3d3690088aeb68df7b980912395e5ef08d926f503d368e90cd14df",
+      "sha256": "d12781de1c03e2868a55c4c1b320e51813761d8e36f72e7e35ec8f1041f5bd58",
       "bytes": 1757
     },
     {
       "path": "references/validation-results.json",
-      "sha256": "26d6cd066807f0a9c34c760a7b332151cf911db26ded0321f37d4270bc87e61c",
-      "bytes": 4519
+      "sha256": "605dc39570bd8a2db5a6888a9ca6aaf72ce34aa061ec5c35f4c40fc5b12b777a",
+      "bytes": 4523
     },
     {
       "path": "references/workflows.md",
@@ -890,8 +890,8 @@
     },
     {
       "path": "scripts/os.py",
-      "sha256": "fa28287f17875a3a10c3d2e79f12623a9ceee30440a4991f92f7094b425e9a18",
-      "bytes": 22353
+      "sha256": "8544a6101a17eba15dbbe223c6aece739b862487cf8612e6662385c0aa96a303",
+      "bytes": 23442
     },
     {
       "path": "scripts/run_checks.py",
@@ -915,8 +915,8 @@
     },
     {
       "path": "scripts/test_router.py",
-      "sha256": "25edb69c2bc4576663199a857aaaa1dd0c92736278c0c1a041dbb8a161eec520",
-      "bytes": 8481
+      "sha256": "75854d7195d7ccba997e16ffdbbf4f22c33899548daeb3ed90dd9963157e4bfe",
+      "bytes": 10625
     },
     {
       "path": "scripts/test_state.py",

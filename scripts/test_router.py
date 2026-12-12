@@ -7,6 +7,33 @@ spec=importlib.util.spec_from_file_location('router',ROOT/'scripts/os.py')
 router=importlib.util.module_from_spec(spec);spec.loader.exec_module(router)
 
 class RoutingChecks(unittest.TestCase):
+    def test_method_is_not_the_result(self):
+        for query in ('Проверь сайт по нашей системе и скажи, что улучшить',
+                      'По Vovan OS проверь лендинг на телефоне',
+                      'Проверь сайт с помощью нашей системы',
+                      'Исправь кнопку на сайте по Вован ОС'):
+            with self.subTest(query=query):
+                result=router.route(query)
+                self.assertEqual(result['primary'],'sites')
+                self.assertNotIn('skill-management',result['supporting'])
+                self.assertIn('references/modules/ru-webapp-testing.md',result['module_paths'])
+        for query in ('Проверь нашу систему для сайтов','Обнови Vovan OS для проверки лендингов'):
+            self.assertEqual(router.route(query)['primary'],'skill-management')
+
+    def test_installation_on_a_service_site_is_not_video_editing(self):
+        for query in ('Проверь сайт АБ Монтаж и кнопку Telegram на телефоне',
+                      'Проверь сайт компании Монтаж', 'Собери лендинг для монтажа кровли',
+                      'Проверь сайт Север Монтаж по нашей системе'):
+            with self.subTest(query=query):
+                result=router.route(query)
+                self.assertEqual(result['primary'],'sites')
+                self.assertNotIn('media',result['supporting'])
+                self.assertNotIn('references/modules/ru-media-editing.md',result['module_paths'])
+        for query in ('Сделай монтаж ролика для сайта','Смонтируй видео для лендинга'):
+            self.assertEqual(router.route(query)['primary'],'media')
+        mixed=router.route('Проверь сайт и сделай монтаж видео для обложки')
+        self.assertIn('references/modules/ru-media-editing.md',mixed['module_paths'])
+
     def test_audit_cases(self):
         for case in json.loads((ROOT/'evals/routing-audit.json').read_text(encoding='utf-8')):
             with self.subTest(query=case['query']):
