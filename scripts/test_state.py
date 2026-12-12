@@ -25,6 +25,53 @@ class StateChecks(unittest.TestCase):
         index=json.loads(self.call('projects').stdout)
         self.assertEqual(index['projects'][0]['source'],'demo-v3')
         self.assertEqual(index['projects'][0]['status'],'blocked')
+    def test_resume_requires_exact_project(self):
+        self.assertNotEqual(self.call('resume').returncode,0)
+        result=json.loads(self.call('resume',extra=['--project','A']).stdout)
+        self.assertIsNone(result['checkpoint'])
+        self.assertEqual(result['status'],'no_checkpoint')
+        self.assertFalse(self.path.exists())
+    def test_resume_active_only(self):
+        data=state.blank()
+        for name in ['A','B']:
+            entry,_=state.apply(data,'remember',dict(project=name,kind='fact',text='прежнее',source='v1'))
+            state.apply(data,'remember',dict(project=name,kind='correction',text='новое',source='v2',supersedes=entry['id']))
+            for active in (True,False):
+                state.apply(data,'learn',dict(project=name,topic='Т',rule=str(active),evidence='пример',confirmed_by_user=active))
+        state.save(self.path,data)
+        result=json.loads(self.call('resume',extra=['--project','A']).stdout)
+        self.assertEqual([(e['project'],e['text']) for e in result['records']],[('A','новое')])
+        self.assertEqual([(e['project'],e['rule']) for e in result['lessons']],[('A','True')])
+    def test_pending_survives_partial_update(self):
+        base=dict(project='A',goal='Сайт',source='v1')
+        first=dict(base,verified=['проверен v1'],constraints=['0 ₽'],pending=['операция 7'],next=['проверить статус'])
+        self.assertEqual(self.call('checkpoint',first).returncode,0)
+        patch=dict(base,next=['проверить макет'])
+        self.assertEqual(self.call('checkpoint',patch).returncode,0)
+        self.assertFalse(json.loads(self.call('checkpoint',patch).stdout)['changed'])
+        saved=json.loads(self.call('resume',extra=['--project','A']).stdout)
+        self.assertEqual(saved['status'],'verify_pending')
+        self.assertEqual(saved['revision'],2)
+        self.assertEqual(saved['checkpoint']['verified'],first['verified'])
+        self.assertEqual(saved['review_before_retry'],['операция 7'])
+        self.assertEqual(saved['checkpoint']['constraints'],['0 ₽'])
+        self.assertEqual(self.call('checkpoint',dict(base,pending=[])).returncode,0)
+        self.assertEqual(json.loads(self.call('resume',extra=['--project','A']).stdout)['status'],'verify_source')
+    def test_source_change_invalidates_old_checks(self):
+        data=state.blank()
+        base=dict(project='A',goal='G',source='v1')
+        state.checkpoint(data,dict(base,verified=['v1'],done=['v1'],next=['v1'],constraints=['локально'],pending=['7']))
+        obj,_=state.checkpoint(data,dict(base,source='v2'))
+        self.assertEqual(obj['pending'],['7'])
+        self.assertEqual(obj['constraints'],['локально'])
+        for key in ('done','verified','next'):self.assertNotIn(key,obj)
+    def test_failed_patch_cannot_overwrite(self):
+        base=dict(project='A',goal='Сайт',source='v1',pending=['действие 7'])
+        self.assertEqual(self.call('checkpoint',base).returncode,0)
+        for value in ('снять',None,[' '],['api_key=SECRET']):
+            self.assertNotEqual(self.call('checkpoint',dict(base,pending=value)).returncode,0)
+        self.assertNotEqual(self.call('checkpoint',base,['--project','B']).returncode,0)
+        self.assertEqual(state.load(self.path)['revision'],1)
     def test_deduplicate(self):
         payload={'project':'A','kind':'decision','text':'Только черновик','source':'demo'}
         a=json.loads(self.call('remember',payload).stdout);b=json.loads(self.call('remember',payload).stdout)

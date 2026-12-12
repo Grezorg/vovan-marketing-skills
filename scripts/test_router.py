@@ -33,6 +33,66 @@ class RoutingChecks(unittest.TestCase):
         ]
         for query,expected in cases:
             with self.subTest(query=query):self.assertEqual(router.route(query)['primary'],expected)
+    def test_workflows(self):
+        cases=[
+            ('Разбери видео с рекламой, где пропадает звук?', 'media','media-editing'),
+            ('Смонтируй ролик из трёх видео, ляпы заглуши', 'media','media-editing'),
+            ('Не обрезай нужные фразы, заглуши оговорки', 'media','media-editing'),
+            ('Проверь MP4 со звуком', 'media','media-editing'),
+            ('Проанализируй аудиозапись и выдели главное', 'media','media-editing'),
+            ('Сделай видеоурок с озвучкой для 7 класса', 'media','storyboard'),
+            ('Сделай из этого видео пост для ВК', 'marketing','social'),
+            ('Подготовь из записи встречи документ в Word','documents','document-check'),
+            ('Проверь кнопку Telegram на телефоне','sites','webapp-testing'),
+            ('Найди почему на сайте не работает кнопка','sites','webapp-testing'),
+            ('Проверь сайт на телефоне и исправь ошибки','sites','webapp-testing'),
+            ('Собери лендинг с квизом','sites','webapp-testing'),
+            ('Проверь мобильную версию лендинга','sites','webapp-testing'),
+            ('Продолжай','memory',None),
+            ('Продолжи с последнего проверенного шага','memory',None),
+            ('Обнови Vovan OS','skill-management',None),
+            ('Найди видео на YouTube о ремонте','research',None),
+            ('Напиши пост об обработке аудио','marketing','social'),
+            ('Проверь кнопку в Telegram-боте','software','python-bot'),
+            ('Сравни редакторы видео','research',None),
+        ]
+        for query,domain,module in cases:
+            with self.subTest(query=query):
+                result=router.route(query)
+                self.assertEqual(result['primary'],domain)
+                if module:
+                    self.assertIn('references/modules/ru-'+module+'.md',result['module_paths'])
+                if domain=='sites':
+                    self.assertNotIn('software',result['supporting'])
+    def test_multi_step_and_ambiguous_sources(self):
+        for query,domain,module in [
+            ('Посмотри эту запись и сделай по ней пост','marketing','social'),
+            ('Разбери видео, сделай лендинг для этой услуги','sites','webapp-testing'),
+            ('Сделай из нескольких видео один ролик','media','media-editing'),
+            ('Проверь запись в базе данных','software','database'),
+            ('Проверь мобильную кнопку Telegram с текстом заявки','sites','webapp-testing'),
+            ('Проверь, что Telegram открывается с текстом','sites','webapp-testing'),
+            ('Проверь ссылку на Telegram с текстом','sites','webapp-testing'),
+        ]:
+            with self.subTest(query=query):
+                result=router.route(query)
+                self.assertEqual(result['primary'],domain)
+                self.assertIn('references/modules/ru-'+module+'.md',result['module_paths'])
+                if query.startswith(('Посмотри','Разбери')):
+                    self.assertIn('references/modules/ru-media-editing.md',result['module_paths'])
+    def test_continuation_in_context(self):
+        for query in ('Вован OS продолжай','Vovan OS: продолжай','Хорошо, давай продолжим с проверки','Продолжай работу над сайтом, но не публикуй'):
+            with self.subTest(query=query):
+                self.assertEqual(router.route(query)['primary'],'memory')
+        self.assertEqual(router.route('Ваган ОС, сделай видео с озвучкой')['primary'],'media')
+    def test_attachment_is_input(self):
+        result=router.route('Сделай из этого видео пост для ВК')
+        self.assertIn('references/modules/ru-media-editing.md',result['module_paths'])
+        self.assertNotIn('references/modules/ru-storyboard.md',result['module_paths'])
+    def test_edit_without_publishing(self):
+        result=router.route('Смонтируй ролик и не публикуй его')
+        self.assertEqual(result['primary'],'media')
+        self.assertTrue(any('не публикуй' in x for x in result['excluded_clauses']))
     def test_paths_exist(self):
         for case in json.loads((ROOT/'evals/routing-audit.json').read_text(encoding='utf-8')):
             result=router.route(case['query'])

@@ -61,7 +61,7 @@ def project_index(state):
         'project':name,'goal':p.get('goal'),'source':p.get('source'),
         'updated_at':p.get('updated_at'),'next':p.get('next',[]),
         'blocked':p.get('blocked',[]),'verified':p.get('verified',[]),
-        'status':'blocked' if p.get('blocked') else 'recorded',
+        'status':'verify_pending' if p.get('pending') else 'blocked' if p.get('blocked') else 'recorded',
         'freshness':'Прочитать актуальный паспорт перед продолжением'
     } for name,p in sorted(state['projects'].items())],
     'note':'Индекс этого хранилища; не полный список проектов аккаунта и не проверка ссылок.'}
@@ -69,12 +69,51 @@ def required(payload,*keys):
     for key in keys:
         if not isinstance(payload.get(key),str) or not payload[key].strip():raise ValueError(f'Обязательное непустое поле: {key}')
     if SENSITIVE.search(json.dumps(payload,ensure_ascii=False)):raise ValueError('Не сохранять секреты в памяти системы')
+def resume(state,name):
+    """Только сведения выбранного проекта. Ничего не запускать при чтении."""
+    if not name or not name.strip():
+        raise ValueError('Указать один проект через --project')
+    project=state['projects'].get(name)
+    records=[e for e in state['records'] if e['project']==name and e['status']=='active']
+    lessons=[e for e in state['lessons'] if e['project']==name and e['status']=='active']
+    pending=(project or {}).get('pending',[])
+    return {
+        'project':name,'revision':state['revision'],'checkpoint':project,
+        'records':records,'lessons':lessons,
+        'review_before_retry':pending,
+        'status':('no_checkpoint' if not project else 'verify_pending' if pending else
+                  'blocked' if project.get('blocked') else 'verify_source'),
+        'guidance':'Сверить актуальный источник и последнее поручение. Сначала выяснить исход незавершённых внешних действий. Запись не разрешает повтор или публикацию.'
+    }
+
+def checkpoint(state,payload):
+    required(payload,'project','goal','source')
+    name=payload['project']
+    current=state['projects'].get(name,{})
+    # Новая цель или версия может сделать предыдущие проверки неактуальными.
+    changed_source=any(current.get(k)!=payload[k] for k in ('goal','source'))
+    fields=('project','goal','source','done','verified','next','blocked','decisions',
+            'constraints','pending','recheck')
+    project={k:v for k,v in current.items() if k!='updated_at'}
+    if changed_source:
+        for key in ('done','verified','next','recheck'):
+            project.pop(key,None)
+    for k in fields:
+        if k not in payload:continue
+        value=payload[k]
+        if k in ('pending','constraints','recheck') and (
+            not isinstance(value,list) or any(not isinstance(x,str) or not x.strip() for x in value)):
+            raise ValueError(f'Ожидается список непустых строк: {k}')
+        project[k]=value
+    if current and project=={k:v for k,v in current.items() if k!='updated_at'}:
+        return current,False
+    project['updated_at']=now()
+    state['projects'][name]=project
+    return project,True
+
 def apply(state,action,payload):
     if action=='checkpoint':
-        required(payload,'project','goal','source')
-        project={k:payload[k] for k in ['project','goal','source','done','verified','next','blocked','decisions'] if k in payload}
-        project['updated_at']=now();state['projects'][payload['project']]=project
-        return project,True
+        return checkpoint(state,payload)
     if action=='remember':
         required(payload,'project','kind','text','source')
         if payload['kind'] not in KINDS:raise ValueError('Неизвестный тип записи')
@@ -105,13 +144,15 @@ def apply(state,action,payload):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=['show','health','projects','checkpoint','remember','learn','export'])
+    p.add_argument('action',choices=['show','health','projects','resume','checkpoint','remember','learn','export'])
     p.add_argument('--file',type=Path,default=ROOT/'references/state/os-state.json')
     p.add_argument('--project')
     args=p.parse_args()
     try:
         if args.action in ['checkpoint','remember','learn']:
             payload=json.load(__import__('sys').stdin)
+            if not isinstance(payload,dict):raise ValueError('Нужен объект JSON')
+            if args.project and args.project!=payload.get('project'):raise ValueError('Проект не совпадает с --project')
             with state_lock(args.file):
                 state=load(args.file)
                 if 'expected_revision' in payload and payload['expected_revision']!=state['revision']:
@@ -125,6 +166,7 @@ def main():
             if args.action=='health':
                 output={'schema_version':state['schema_version'],'revision':state['revision'],'projects':len(state['projects']),'records':len(state['records']),'lessons':len(state['lessons']),'active_lessons':sum(e['status']=='active' for e in state['lessons'])}
             elif args.action=='projects':output=project_index(state)
+            elif args.action=='resume':output=resume(state,args.project)
             elif args.project:
                 output={**state,'projects':{k:v for k,v in state['projects'].items() if k==args.project},'records':[r for r in state['records'] if r['project']==args.project],'lessons':[r for r in state['lessons'] if r['project']==args.project]}
         print(json.dumps(output,ensure_ascii=False,indent=2))

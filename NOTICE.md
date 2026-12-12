@@ -14,3 +14,7 @@ Playwright CLI: Microsoft Corporation, https://github.com/microsoft/playwright-c
 Поиск дополнений опирается на подход Find Skills из https://github.com/vercel-labs/skills; инструкция переписана для существующей системы ChatGPT, без исходного установщика. Зафиксированные ревизии, файлы, объём переноса и пределы испытаний — references/extensions/sources.json.
 
 YouTube Agent Skill: Jake Schincariol, https://github.com/Jakeschincariol/youtube-agent-skill, revision a2feb2104981a375ffd4f87ee04f4f5344ac43c6. Выборочная русская адаптация исследования тем, заголовка/обложки, удержания и Shorts. Новый локальный помощник написан для Unicode, явной временной оси, десятичной запятой и сопоставимых выборок; английские эвристические баллы не перенесены. MIT — licenses/YouTube-Agent-Skill-MIT.txt.
+
+Подход к рекомендуемому ответу в брифе вдохновлён Grill Me Мэтта Покока, https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me. Правило адаптировано для короткого брифа Vovan OS. Исходный навык не включён.
+
+Правило проектирования лендинга вдохновлено landing-page-design, https://github.com/elayadesign/ai-design-skills/tree/main/landing-page-design. Формулировки и примеры написаны для Vovan OS.
