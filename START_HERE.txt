@@ -1,4 +1,4 @@
-Vovan OS 4.4.0
+Vovan OS 4.4.1
 
 Уже установлена? Напишите свою задачу.
 Первый запуск: references/quick-start.md.

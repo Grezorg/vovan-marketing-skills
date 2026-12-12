@@ -1,11 +1,11 @@
 {
   "status": "пройдено",
-  "version": "4.4.0",
-  "checked_at": "2026-12-12T03:43:22.050745+00:00",
-  "platform": "Linux",
-  "python": "3.12.16",
+  "version": "4.4.1",
+  "checked_at": "2026-12-12T04:35:53.826929+00:00",
+  "platform": "Windows",
+  "python": "3.12.10",
   "source_sha256": {
-    "scripts/os.py": "fa28287f17875a3a10c3d2e79f12623a9ceee30440a4991f92f7094b425e9a18",
+    "scripts/os.py": "8544a6101a17eba15dbbe223c6aece739b862487cf8612e6662385c0aa96a303",
     "scripts/state.py": "c953f7dae7b2fa8d26e28aa1e4332ea680299cdcfc93e9b3051d8717baddea8a",
     "scripts/check_media.py": "5148202450c3012d8e23a83a18f44a14d6c05f1e335b9ed0282679637e6aa663",
     "scripts/check_telegram.py": "635a56724cabeab6137ca47e9dd1cf104d180475dd539ec04078fe9ad0855862",
@@ -23,25 +23,25 @@
       "command": "python scripts/test_router.py",
       "exit_code": 0,
       "stdout": "",
-      "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.113s\n\nOK"
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.176s\n\nOK"
     },
     {
       "command": "python scripts/test_state.py",
       "exit_code": 0,
       "stdout": "",
-      "stderr": "..............s\n----------------------------------------------------------------------\nRan 15 tests in 1.424s\n\nOK (skipped=1)"
+      "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 9.382s\n\nOK"
     },
     {
       "command": "python scripts/test_youtube.py",
       "exit_code": 0,
       "stdout": "",
-      "stderr": "test_channel_relative_outlier (__main__.YouTubeChecks.test_channel_relative_outlier) ... ok\ntest_explicit_seconds_for_short_video (__main__.YouTubeChecks.test_explicit_seconds_for_short_video) ... ok\ntest_increasing_axis (__main__.YouTubeChecks.test_increasing_axis) ... ok\ntest_malformed_csv (__main__.YouTubeChecks.test_malformed_csv) ... ok\ntest_missing_dates_formats_and_duplicates (__main__.YouTubeChecks.test_missing_dates_formats_and_duplicates) ... ok\ntest_no_ctr_score (__main__.YouTubeChecks.test_no_ctr_score) ... ok\ntest_nonfinite_values (__main__.YouTubeChecks.test_nonfinite_values) ... ok\ntest_pair_without_duplicate (__main__.YouTubeChecks.test_pair_without_duplicate) ... ok\ntest_percent_axis_needs_duration (__main__.YouTubeChecks.test_percent_axis_needs_duration) ... ok\ntest_quoted_decimal_comma (__main__.YouTubeChecks.test_quoted_decimal_comma) ... ok\ntest_rewatch_and_partial_curve (__main__.YouTubeChecks.test_rewatch_and_partial_curve) ... ok\ntest_russian_duplicate (__main__.YouTubeChecks.test_russian_duplicate) ... ok\ntest_semicolon_decimal_comma (__main__.YouTubeChecks.test_semicolon_decimal_comma) ... ok\ntest_thin_zero_and_rounded_counts (__main__.YouTubeChecks.test_thin_zero_and_rounded_counts) ... ok\ntest_yo_case_and_unicode (__main__.YouTubeChecks.test_yo_case_and_unicode) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.002s\n\nOK"
+      "stderr": "test_channel_relative_outlier (__main__.YouTubeChecks.test_channel_relative_outlier) ... ok\ntest_explicit_seconds_for_short_video (__main__.YouTubeChecks.test_explicit_seconds_for_short_video) ... ok\ntest_increasing_axis (__main__.YouTubeChecks.test_increasing_axis) ... ok\ntest_malformed_csv (__main__.YouTubeChecks.test_malformed_csv) ... ok\ntest_missing_dates_formats_and_duplicates (__main__.YouTubeChecks.test_missing_dates_formats_and_duplicates) ... ok\ntest_no_ctr_score (__main__.YouTubeChecks.test_no_ctr_score) ... ok\ntest_nonfinite_values (__main__.YouTubeChecks.test_nonfinite_values) ... ok\ntest_pair_without_duplicate (__main__.YouTubeChecks.test_pair_without_duplicate) ... ok\ntest_percent_axis_needs_duration (__main__.YouTubeChecks.test_percent_axis_needs_duration) ... ok\ntest_quoted_decimal_comma (__main__.YouTubeChecks.test_quoted_decimal_comma) ... ok\ntest_rewatch_and_partial_curve (__main__.YouTubeChecks.test_rewatch_and_partial_curve) ... ok\ntest_russian_duplicate (__main__.YouTubeChecks.test_russian_duplicate) ... ok\ntest_semicolon_decimal_comma (__main__.YouTubeChecks.test_semicolon_decimal_comma) ... ok\ntest_thin_zero_and_rounded_counts (__main__.YouTubeChecks.test_thin_zero_and_rounded_counts) ... ok\ntest_yo_case_and_unicode (__main__.YouTubeChecks.test_yo_case_and_unicode) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.001s\n\nOK"
     },
     {
       "command": "python scripts/test_media.py",
       "exit_code": 0,
       "stdout": "",
-      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 1.173s\n\nOK"
+      "stderr": "ssss\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK (skipped=4)"
     },
     {
       "command": "python scripts/test_telegram.py",
