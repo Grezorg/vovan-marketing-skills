@@ -100,6 +100,89 @@
       "say": "Проверь подключения",
       "core": "integrations",
       "path": "references/capability-check.md"
+    },
+    {
+      "say": "/директ",
+      "core": "marketing",
+      "path": "references/extensions/direct.md",
+      "description": "Подготовить кампанию Яндекс Директа",
+      "modules": [
+        "ru-ads",
+        "ru-analytics",
+        "ru-ad-creative"
+      ]
+    },
+    {
+      "say": "/аудит-рекламы",
+      "core": "marketing",
+      "path": "references/extensions/direct.md",
+      "description": "Проверить настройки и потери бюджета",
+      "modules": [
+        "ru-ads",
+        "ru-analytics"
+      ]
+    },
+    {
+      "say": "/креативы",
+      "core": "marketing",
+      "path": "references/extensions/direct.md",
+      "description": "Подготовить варианты для проверки гипотез",
+      "modules": [
+        "ru-ad-creative",
+        "ru-ab-testing"
+      ]
+    },
+    {
+      "say": "/конверсия",
+      "core": "marketing",
+      "path": "references/extensions/direct.md",
+      "description": "Проверить путь от объявления до оплаты",
+      "modules": [
+        "ru-cro",
+        "ru-analytics",
+        "ru-webapp-testing"
+      ]
+    },
+    {
+      "say": "/окупаемость",
+      "core": "marketing",
+      "path": "references/extensions/direct.md",
+      "description": "Рассчитать сценарии и предельную цену обращения",
+      "modules": [
+        "ru-spreadsheet-economics",
+        "ru-analytics"
+      ]
+    },
+    {
+      "say": "/конкуренты",
+      "core": "marketing",
+      "path": "references/extensions/direct.md",
+      "description": "Сравнить предложения в выбранном регионе",
+      "modules": [
+        "ru-competitor-profiling",
+        "ru-competitors"
+      ]
+    },
+    {
+      "say": "/отчёт-клиенту",
+      "core": "marketing",
+      "path": "references/extensions/direct.md",
+      "description": "Собрать отчёт по расходам, обращениям и оплатам",
+      "modules": [
+        "ru-analytics",
+        "ru-spreadsheet-economics"
+      ]
+    },
+    {
+      "say": "/оптимизация",
+      "core": "marketing",
+      "path": "references/extensions/direct.md",
+      "description": "Разобрать результаты рекламы и предложить изменения",
+      "modules": [
+        "ru-ads",
+        "ru-analytics",
+        "ru-ab-testing"
+      ]
     }
   ]
 }

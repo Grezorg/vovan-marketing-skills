@@ -1,6 +1,6 @@
 {
-  "version": "4.4.1",
-  "date": "2026-12-12",
+  "version": "4.5.0",
+  "date": "2026-12-27",
   "language": "ru",
   "files": [
     {
@@ -29,61 +29,6 @@
       "bytes": 50
     },
     {
-      "path": "CATALOG_RU.md",
-      "sha256": "530e771e6abe9c39a0a05171db58b84fbe2db4befb67cfa72cb9aad1b1464116",
-      "bytes": 10111
-    },
-    {
-      "path": "CONTRIBUTING.md",
-      "sha256": "3d14d849352d311ea37db3d4c5dd9904cc96cc7a4d7e6d4fe4a6ca8ccdca92de",
-      "bytes": 1352
-    },
-    {
-      "path": "LICENSE",
-      "sha256": "67aaf6c43c5c2a91f417916b7cd2c703222f99f1b925856610014b851c3d8340",
-      "bytes": 1070
-    },
-    {
-      "path": "NOTICE.md",
-      "sha256": "4be401eee9be71ba562f49ebbcbe09337eb9456561bb57febdb2f8e12790cbfa",
-      "bytes": 5400
-    },
-    {
-      "path": "README.md",
-      "sha256": "1004307fa84181dc43457c39c144d88cb9914693d1480c23fb0dee27937f675f",
-      "bytes": 4957
-    },
-    {
-      "path": "RELEASES.md",
-      "sha256": "98654418b1dbcc742fa4f2e4d2dde9cefa2382445140d3b689443e60bc796571",
-      "bytes": 3615
-    },
-    {
-      "path": "SKILL.md",
-      "sha256": "d1c4e75444ef6ad927a195893a6489f30b99c4e42fa3b80493c483b0eb9d7a36",
-      "bytes": 14158
-    },
-    {
-      "path": "SOURCES.md",
-      "sha256": "a8e69d66f7126c525b3adc9d3e30f1ace13edf6df8b13f2e669bf1668dad4ace",
-      "bytes": 6453
-    },
-    {
-      "path": "START_HERE.txt",
-      "sha256": "09efe2906f2f67e4197577a601c7a0e13918e0c0166bf3ba3162edb88da8925f",
-      "bytes": 589
-    },
-    {
-      "path": "Vovan_Marketing_OS_RU_PHONE.txt",
-      "sha256": "d5eac91e55e49eb3d1636d0591620c43c2075f3c6deb552113772450d16d1470",
-      "bytes": 493824
-    },
-    {
-      "path": "Vovan_OS_START_RU.txt",
-      "sha256": "2d5bfd420f06cc6030928273d6d09793451495a6b6bcc9ee00448e8d0678e315",
-      "bytes": 6040
-    },
-    {
       "path": "agents/openai.yaml",
       "sha256": "edbbd1f6d96f7403a33cfe0eae2ee1097865c11d51fefde485d355a1cb5f8e8d",
       "bytes": 324
@@ -94,14 +39,14 @@
       "bytes": 420
     },
     {
-      "path": "evals/README.md",
-      "sha256": "ed5a8bb71f7953b06beed8c293ca6564f2fb7465afe8e21f9e33a48287ce91a5",
-      "bytes": 2754
+      "path": "CATALOG_RU.md",
+      "sha256": "530e771e6abe9c39a0a05171db58b84fbe2db4befb67cfa72cb9aad1b1464116",
+      "bytes": 10111
     },
     {
-      "path": "evals/RESULTS.md",
-      "sha256": "10e1712c018c44a50f22ffa42e10694ce0712ac6020bb79bfffe79a7bf1dbbcc",
-      "bytes": 6193
+      "path": "CONTRIBUTING.md",
+      "sha256": "3d14d849352d311ea37db3d4c5dd9904cc96cc7a4d7e6d4fe4a6ca8ccdca92de",
+      "bytes": 1352
     },
     {
       "path": "evals/pilot.md",
@@ -112,6 +57,11 @@
       "path": "evals/ratings.json",
       "sha256": "7bfaa7515222aac6c1fcd947bfd241defef2fbc4100763d183def6f6b663434c",
       "bytes": 26404
+    },
+    {
+      "path": "evals/README.md",
+      "sha256": "ed5a8bb71f7953b06beed8c293ca6564f2fb7465afe8e21f9e33a48287ce91a5",
+      "bytes": 2754
     },
     {
       "path": "evals/response-audit-followup.json",
@@ -127,6 +77,11 @@
       "path": "evals/responses-vovan-initial.json",
       "sha256": "db3aa44af8251c76a00838060e8be206cc5941ebcc908b326ebdbe817c760708",
       "bytes": 17586
+    },
+    {
+      "path": "evals/RESULTS.md",
+      "sha256": "10e1712c018c44a50f22ffa42e10694ce0712ac6020bb79bfffe79a7bf1dbbcc",
+      "bytes": 6193
     },
     {
       "path": "evals/routing-audit.json",
@@ -149,14 +104,24 @@
       "bytes": 6038
     },
     {
+      "path": "examples/ads/experiments.csv",
+      "sha256": "bd89fd7526bb7a4c4f2e383698ceb00b32994ecbc2be3e327bafe0aaa01df7bb",
+      "bytes": 339
+    },
+    {
+      "path": "examples/ads/plan.csv",
+      "sha256": "4d583c0a03b7d4fcd2ed37c88fc8a41ea911eeee7f30f55cee9ac2e1c5b2b495",
+      "bytes": 268
+    },
+    {
+      "path": "examples/ads/report.csv",
+      "sha256": "8d3bb158df5b5d6fe1c8870fd8b9c6f2f739bf66d4734a1e4d5b03c127797239",
+      "bytes": 339
+    },
+    {
       "path": "examples/REQUESTS_RU.md",
       "sha256": "57edfc9ecb3b9e6c7e1737648355d812f9251fc1b4ab4d07829eb87601efcebe",
       "bytes": 1138
-    },
-    {
-      "path": "examples/service-launch/README.md",
-      "sha256": "80d57268504f634752a434b46beea7ece767d0efc37f5598c203857e83b8370b",
-      "bytes": 1823
     },
     {
       "path": "examples/service-launch/audit.md",
@@ -189,6 +154,16 @@
       "bytes": 7506
     },
     {
+      "path": "examples/service-launch/README.md",
+      "sha256": "80d57268504f634752a434b46beea7ece767d0efc37f5598c203857e83b8370b",
+      "bytes": 1823
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "67aaf6c43c5c2a91f417916b7cd2c703222f99f1b925856610014b851c3d8340",
+      "bytes": 1070
+    },
+    {
       "path": "licenses/ECC-MIT.txt",
       "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
       "bytes": 1071
@@ -197,16 +172,6 @@
       "path": "licenses/Playwright-CLI-Apache-2.0.txt",
       "sha256": "9c6c5f61c287182a4e285dab62add540b087adff2f009a5a07450f1da47cd753",
       "bytes": 11352
-    },
-    {
-      "path": "licenses/UI-UX-Pro-Max-MIT.txt",
-      "sha256": "0cdf406e8682b67702d9875c3c2fc47fc095908aea184f2b1dc4566780385142",
-      "bytes": 1076
-    },
-    {
-      "path": "licenses/YouTube-Agent-Skill-MIT.txt",
-      "sha256": "2c803dc2abf787b7da2569b67606b849a3c94728fd86cb4f6b6a8889acac9b45",
-      "bytes": 1074
     },
     {
       "path": "licenses/ru-design-polish-LICENSE.txt",
@@ -234,6 +199,26 @@
       "bytes": 11346
     },
     {
+      "path": "licenses/UI-UX-Pro-Max-MIT.txt",
+      "sha256": "0cdf406e8682b67702d9875c3c2fc47fc095908aea184f2b1dc4566780385142",
+      "bytes": 1076
+    },
+    {
+      "path": "licenses/YouTube-Agent-Skill-MIT.txt",
+      "sha256": "2c803dc2abf787b7da2569b67606b849a3c94728fd86cb4f6b6a8889acac9b45",
+      "bytes": 1074
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "4be401eee9be71ba562f49ebbcbe09337eb9456561bb57febdb2f8e12790cbfa",
+      "bytes": 5400
+    },
+    {
+      "path": "README.md",
+      "sha256": "7cc75ccfe6fe7f9ca28af458592e6200bb09213485bfdb53ac3b490f3c990ddf",
+      "bytes": 5548
+    },
+    {
       "path": "references/action-record-template.md",
       "sha256": "173da1eecf5ed56d74b116781056470f5b1245c950c3df6dfd9311b7c84d9a09",
       "bytes": 1806
@@ -250,8 +235,8 @@
     },
     {
       "path": "references/commands.json",
-      "sha256": "9e3d4ca43df6af3a3686b895aecda6a2447d19bc00a7d4307e73646d76a79776",
-      "bytes": 2569
+      "sha256": "7c1ed448e563ac41443eca98457bb024b8721a99a4f8b38a98bc3efe5deac00d",
+      "bytes": 5106
     },
     {
       "path": "references/core/automations.md",
@@ -290,8 +275,8 @@
     },
     {
       "path": "references/core/marketing.md",
-      "sha256": "ba4f0e4c25c214303824b5ec866235091c8d2851233b353ae4d1a168ddb9ad32",
-      "bytes": 1743
+      "sha256": "92d5417a5c0fd4149767df5289aa758af3f8e27d8bf221f5b98d09b830c1e848",
+      "bytes": 2134
     },
     {
       "path": "references/core/media.md",
@@ -357,6 +342,11 @@
       "path": "references/extensions/design-reference.md",
       "sha256": "ec94caba6c7073c970c9780bdabd98a3ec0360c229d98d8333d7b4798c6afa26",
       "bytes": 3921
+    },
+    {
+      "path": "references/extensions/direct.md",
+      "sha256": "72e5e1d189631ecb70063fcacb90b8304514dea13824dff1ca8bad76b3c69a75",
+      "bytes": 12208
     },
     {
       "path": "references/extensions/playwright-cli.md",
@@ -435,13 +425,13 @@
     },
     {
       "path": "references/modules/ru-ad-creative.md",
-      "sha256": "b32d20c82bbff97e3181c9e379fa36461ea6414cba2e940e7ca4ea9143da0313",
-      "bytes": 3720
+      "sha256": "daeb2eb7b73b2f8e9551b072e6585648628f3f4e3f86fdaa209ddeba328306c1",
+      "bytes": 4111
     },
     {
       "path": "references/modules/ru-ads.md",
-      "sha256": "2d7f8e3f18242d22c3a7ac8b69961951673ba214a9d42bab00f3309a25f7e1c5",
-      "bytes": 4014
+      "sha256": "8b08e8241821c24bd2fa8a3fe23647e99ae129bfe5b49be49ad3aa768f75a8a6",
+      "bytes": 4405
     },
     {
       "path": "references/modules/ru-ai-seo.md",
@@ -450,8 +440,8 @@
     },
     {
       "path": "references/modules/ru-analytics.md",
-      "sha256": "a39a4c3726f81b240787ec55ada3d26443f0416845aee492003139d340447069",
-      "bytes": 3920
+      "sha256": "c2e2b827bb6250e793da4729700df0498fd9622964e2ceb8d83d315b405e098f",
+      "bytes": 4311
     },
     {
       "path": "references/modules/ru-api-integration.md",
@@ -850,23 +840,33 @@
     },
     {
       "path": "references/system.json",
-      "sha256": "d12781de1c03e2868a55c4c1b320e51813761d8e36f72e7e35ec8f1041f5bd58",
-      "bytes": 1757
+      "sha256": "3e1ac45dbcd6f49f9294df4ed223803a104f2375c9e3d451987ea0f14b28d7bf",
+      "bytes": 1806
     },
     {
       "path": "references/validation-results.json",
-      "sha256": "605dc39570bd8a2db5a6888a9ca6aaf72ce34aa061ec5c35f4c40fc5b12b777a",
-      "bytes": 4523
+      "sha256": "70534536356d2a53089ef7a239d14ebfb9c8ec476c6bc10cf3d89dd156091278",
+      "bytes": 4939
     },
     {
       "path": "references/workflows.md",
-      "sha256": "e37953b2082fa7af295d7b3b59d35bda88b654fbc861ff894e99a2104108c853",
-      "bytes": 6153
+      "sha256": "04f579a520044fea7f485d1676ddcec4b82dc6e24529bc9b586f1a654a776a68",
+      "bytes": 6540
+    },
+    {
+      "path": "RELEASES.md",
+      "sha256": "23e96d3648914696fe57ddd7855a97ba44cdd77f9a604c0bc75175fac6ddd3a1",
+      "bytes": 3922
+    },
+    {
+      "path": "scripts/ads.py",
+      "sha256": "08da59e8e478d45b4ac886435fada1152e66707619a35cb87a0580a3e93eab35",
+      "bytes": 6091
     },
     {
       "path": "scripts/build_release.py",
-      "sha256": "955e05ef9363da8a736f969e79b63f1a4410700672ccb41cbc5c2b7bccf21f07",
-      "bytes": 8348
+      "sha256": "211acc2a93343ad93b0e07f5f0e66645dcba8b55f57e3c9a0e813c25986869ca",
+      "bytes": 8387
     },
     {
       "path": "scripts/check_integrity.py",
@@ -890,18 +890,23 @@
     },
     {
       "path": "scripts/os.py",
-      "sha256": "8544a6101a17eba15dbbe223c6aece739b862487cf8612e6662385c0aa96a303",
-      "bytes": 23442
+      "sha256": "3e4820954881f24c157c06d3f7d19f9f2a7c6676c801c280c39eed44bb8e215f",
+      "bytes": 24134
     },
     {
       "path": "scripts/run_checks.py",
-      "sha256": "17d7bbc4c4923f23d83fffc4cf19b068d912b3978492cac9f30b3d869c207fa4",
-      "bytes": 2705
+      "sha256": "2c6e977430bdc8fb4ca7e7c22309829f90926e259a691e31d0be4726dd879507",
+      "bytes": 2781
     },
     {
       "path": "scripts/state.py",
       "sha256": "c953f7dae7b2fa8d26e28aa1e4332ea680299cdcfc93e9b3051d8717baddea8a",
       "bytes": 10804
+    },
+    {
+      "path": "scripts/test_ads.py",
+      "sha256": "05f9feda27775d9c6e7b4dd811bc96b4c9dc64ea4033095f204242396873510a",
+      "bytes": 2063
     },
     {
       "path": "scripts/test_demo.py",
@@ -942,6 +947,31 @@
       "path": "scripts/youtube.py",
       "sha256": "c7ba926de9da1c51f444a845a723f139dd39e81d4347193b0dae4346c8e9dc6f",
       "bytes": 11418
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "79349d5b30307bf035b22744cb9cef250dcdc76dcff3fb6060ca0e82013f5c1e",
+      "bytes": 14749
+    },
+    {
+      "path": "SOURCES.md",
+      "sha256": "a8e69d66f7126c525b3adc9d3e30f1ace13edf6df8b13f2e669bf1668dad4ace",
+      "bytes": 6453
+    },
+    {
+      "path": "START_HERE.txt",
+      "sha256": "63de096389376f89ef911ec9f47f30aba396180c931634b1154564b1cc7fd5a5",
+      "bytes": 589
+    },
+    {
+      "path": "Vovan_Marketing_OS_RU_PHONE.txt",
+      "sha256": "f642bc840a3282c3981092c6d32729a63b6a04d8a0bbde81528cca39b026d0c6",
+      "bytes": 508620
+    },
+    {
+      "path": "Vovan_OS_START_RU.txt",
+      "sha256": "7f10376f9c4e0ccce25ca9517a6f66d206ede3d2cb666915806389898f25bb7a",
+      "bytes": 6040
     }
   ]
 }

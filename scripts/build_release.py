@@ -48,17 +48,17 @@ https://github.com/Grezorg/vovan-marketing-skills
 
 Лёгкая версия не содержит всех предметных процедур. Для сложной работы используй полный комплект и профильные инструкции доступной среды. Секреты и клиентские материалы не помещай в публичные файлы.
 '''
-    (ROOT/'Vovan_OS_START_RU.txt').write_text(lite,encoding='utf-8')
+    (ROOT/'Vovan_OS_START_RU.txt').write_text(lite,encoding='utf-8',newline='\n')
     names=['SKILL.md','references/quick-start.md','references/capability-check.md','references/workflows.md','references/ru-context.md','references/pro-v3.md','references/project-context-template.md','references/project-transfer-template.md','references/action-record-template.md']
     names += [p.relative_to(ROOT).as_posix() for directory in ['references/core','references/guides','references/modules','references/extensions'] for p in sorted((ROOT/directory).glob('*.md'))]
     full=f'Vovan OS {version} — полный русский справочник. Читать нужные разделы выборочно.\n\n'
     full+='\n\n'.join('===== '+name+' =====\n'+(ROOT/name).read_text(encoding='utf-8') for name in names)
-    (ROOT/'Vovan_Marketing_OS_RU_PHONE.txt').write_text(full,encoding='utf-8')
+    (ROOT/'Vovan_Marketing_OS_RU_PHONE.txt').write_text(full,encoding='utf-8',newline='\n')
     manifest={'version':version,'date':system['updated_at'],'language':'ru','files':[]}
     for path in public_files():
         data=path.read_bytes()
         manifest['files'].append({'path':path.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)})
-    (ROOT/'SOURCE_MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (ROOT/'SOURCE_MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     return {'version':version,'files':len(manifest['files']),'lite_bytes':len(lite.encode()),'full_bytes':len(full.encode())}
 
 if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False))

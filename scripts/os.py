@@ -63,7 +63,7 @@ def version_status(expected_version=None):
   manifest=json.loads((ROOT/'SOURCE_MANIFEST.json').read_text(encoding='utf-8'))
   if manifest['version']!=version:errors.append('Версия манифеста не совпадает с system.json.')
   entries={e['path']:e for e in manifest['files']}
-  for name in ['SKILL.md','references/system.json','references/catalog.json','scripts/os.py',
+  for name in ['references/commands.json','references/extensions/direct.md','scripts/ads.py','SKILL.md','references/system.json','references/catalog.json','scripts/os.py',
                'scripts/state.py','scripts/check_media.py','scripts/check_telegram.py',
                'references/core/media.md','references/core/memory.md','references/core/planning.md',
                'references/modules/ru-media-editing.md','references/modules/ru-webapp-testing.md']:
@@ -206,6 +206,16 @@ def route(query):
   mods.insert(0,'references/modules/ru-image-production.md' if any(w in q for w in ['логотип','баннер','картин','изображ']) else 'references/modules/ru-storyboard.md')
  if re.match(r'^\s*(?:(?:включи|запусти|примени)\s+)?[«"]?арен[ау]\s+3\b',query.casefold()):
   mods=['references/extensions/arena-3.md',*mods]
+ # Команда действует только в начале запроса. Исходные запреты сохраняются.
+ token=query.strip().casefold().replace('ё','е').split(maxsplit=1)
+ if token and token[0].startswith('/'):
+  commands=json.loads((ROOT/'references/commands.json').read_text(encoding='utf-8'))['commands']
+  for c in commands:
+   if c['say'].casefold().replace('ё','е')==token[0].rstrip(':,;.!?') and c.get('modules'):
+    primary=c['core'];supporting=[]
+    mods=[c['path']]+['references/modules/'+name+'.md' for name in c['modules']]
+    reason=c['description']
+    break
  cores=list(dict.fromkeys([primary,*supporting,'events','quality']))
  return {'primary':primary,'supporting':supporting,'core_paths':['references/core/'+d+'.md' for d in cores],'module_paths':mods,'reason':reason,'excluded_clauses':excluded,'needs_semantic_check':True,'note':'Рекомендация, не разрешение на действие. Сверить конечный результат, отрицания и ограничения; при конфликте выбрать по смыслу.'}
 def main():
